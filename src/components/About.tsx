@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import "./css/About.css";
-import CV from "../assets/CVs/Steve_Florenz_Mendoza_CV.pdf";
+import CV from "../assets/CVs/Steve_Florenz_Mendoza_Resume.pdf";
 import SkillBars from "./Prog-bars";
 
 const About = () => {
@@ -61,7 +61,7 @@ const About = () => {
             href={CV}
             className="btn-primary"
             style={{ textDecoration: "none", display: "inline-block" }}
-            download="Steve_Florenz_Mendoza_CV.pdf"
+            download="Steve_Florenz_Mendoza_Resume.pdf"
           >
             <span>Download CV</span>
           </a>
@@ -104,8 +104,17 @@ const About = () => {
               <div className="code-line">
                 <span>
                   {" "}
+                  <span className="str">
+                    "Systems &amp; Infrastructure Lead"
+                  </span>{" "}
+                  (Oct 2026 - Present),
+                </span>
+              </div>
+              <div className="code-line">
+                <span>
+                  {" "}
                   <span className="str">"Network &amp; System Admin"</span> (Jun
-                  2025 - present),
+                  2025 - Oct 2026),
                 </span>
               </div>
               <div className="code-line">
