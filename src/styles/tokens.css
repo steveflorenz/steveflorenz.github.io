@@ -1,0 +1,45 @@
+/* Design tokens. Change the look of the whole site here. */
+:root {
+  --bg-primary: #f9f9f8;
+  --bg-card: #f9f9f8;
+  --text-primary: #141413;
+  --text-secondary: #52524e;
+  --text-muted: #8a8a84;
+  --border-color: #141413;
+  --border-subtle: rgba(20, 20, 19, 0.16);
+  --pill-bg: transparent;
+  --pill-hover-bg: #141413;
+  --pill-hover-text: #f9f9f8;
+  --btn-bg: #141413;
+  --btn-text: #f9f9f8;
+  --btn-hover-bg: #2e2e2c;
+  --card-shadow: 0 -18px 48px rgba(0, 0, 0, 0.06);
+  --chrome-bg: rgba(249, 249, 248, 0.78);
+  --error: #b5524a;
+
+  --font-sans:
+    "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0d0d0c;
+  --bg-card: #121211;
+  --text-primary: #f2f2ef;
+  --text-secondary: #a8a8a2;
+  --text-muted: #686863;
+  --border-color: #e4e4e0;
+  --border-subtle: rgba(242, 242, 239, 0.16);
+  --pill-hover-bg: #f2f2ef;
+  --pill-hover-text: #0d0d0c;
+  --btn-bg: #f2f2ef;
+  --btn-text: #0d0d0c;
+  --btn-hover-bg: #d4d4cf;
+  --card-shadow: 0 -22px 60px rgba(0, 0, 0, 0.65);
+  --chrome-bg: rgba(18, 18, 17, 0.78);
+  --error: #e0857c;
+  color-scheme: dark;
+}

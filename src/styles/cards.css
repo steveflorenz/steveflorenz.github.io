@@ -1,0 +1,196 @@
+/* ---- the stack ---- */
+.cards-deck {
+  position: relative;
+  width: 100%;
+}
+
+.index-card {
+  position: sticky;
+  top: 0; /* useStackParallax sets a negative value for cards taller than the screen */
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5.5rem clamp(1.25rem, 5vw, 4.5rem) 6rem;
+  transition:
+    background-color 0.45s var(--ease-smooth),
+    border-color 0.45s ease;
+}
+.index-card:first-child {
+  border-top: none;
+  box-shadow: none;
+}
+
+.snap-marker {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+
+/* Inner wrapper animated by useStackParallax (scale, drift, blur, dim) */
+.card-surface {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  will-change: transform, filter, opacity;
+  transform-origin: center center;
+}
+
+/* ---- shared typography ---- */
+.section-index {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+  display: block;
+}
+.section-heading {
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+.section-subcopy {
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 640px;
+}
+
+/* ---- hero ---- */
+.hero-surface {
+  min-height: calc(100vh - 11.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 2rem;
+}
+.hero-main {
+  margin: auto 0;
+}
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+.hero-title {
+  font-size: clamp(2.8rem, 7.2vw, 6.25rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+  font-size: clamp(1.65rem, 3.8vw, 3.15rem);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  color: var(--text-secondary);
+  line-height: 1.15;
+}
+.hero-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+.discipline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.discipline-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.discipline-tags span::before {
+  content: "·";
+  color: var(--text-muted);
+}
+.discipline-tags span:first-child::before {
+  display: none;
+}
+
+.scroll-cue {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  animation: floatCue 2.4s ease-in-out infinite;
+}
+@keyframes floatCue {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* ---- about ---- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  max-width: 880px;
+}
+.about-headline {
+  font-size: clamp(1.9rem, 4.1vw, 3.15rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.about-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  font-size: clamp(1.02rem, 1.45vw, 1.2rem);
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .index-card {
+    padding: 5rem 1.25rem 5.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index-card,
+  .card-surface {
+    transition: none;
+  }
+  .scroll-cue {
+    animation: none;
+  }
+}
