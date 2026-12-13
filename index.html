@@ -1,14 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/assets/jim-svg-DFcPgGw-.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Teb Mendoza</title>
-    <script type="module" crossorigin src="/assets/index-DRlBw9bs.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CLxib-ZV.css">
+    <meta name="description" content="Develop + Secure" />
+    <title>Florenz — Develop + Secure</title>
+    <!-- Apply the saved theme before first paint (no flash). Defaults to light. -->
+    <script>
+      try {
+        var t = localStorage.getItem('flo-portfolio-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-Bglhepo8.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Di-ay42Y.css">
   </head>
-  <body>
+  <body class="is-locked">
     <div id="root"></div>
   </body>
 </html>
